@@ -1,0 +1,184 @@
+/* Fuentes y colores base */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --primary-color: #1120a3;
+    --secondary-color: #87969b;
+    --bg-color: #f9f9f9;
+    --text-color: #333;
+    --card-color: #ffffff;
+    --accent-color: #b8769a;
+    --danger-color: #e74c3c;
+    --gray: #bdbdbd;
+    --border-radius: 8px;
+    --transition: 0.3s;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Header */
+header {
+    background: linear-gradient(100deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    height: 80px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+header p{
+    font-size: 2.4em;
+}
+
+/* Layout */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background-color: #1c1e26;
+    padding-top: 40px;
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background var(--transition);
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #2f3645;
+    color: var(--accent-color);
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 30px;
+    background-color: var(--bg-color);
+}
+
+/* Alerts */
+.mensaje {
+    background-color: #eafaf1;
+    color: #1e7e34;
+    padding: 12px 20px;
+    border-left: 5px solid #27ae60;
+    margin-bottom: 20px;
+    border-radius: var(--border-radius);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #92b0eb;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f0f8ff;
+}
+
+/* Forms */
+form {
+    background-color: var(--card-color);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0px 2px 6px rgba(0,0,0);
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="date"],
+form input[type="time"],
+form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 15px;
+    background-color: #fff;
+}
+
+form input[type="submit"],
+form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: background var(--transition);
+}
+
+form input[type="submit"]:hover,
+form button:hover {
+    background-color: #1e5ec1;
+}
+
+/* Buttons and actions */
+.actions a {
+    color: var(--primary-color);
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.actions a:hover {
+    text-decoration: underline;
+}
+
+.tarjeta-total {
+    background-color: #fef7e0;
+    padding: 15px;
+    border-left: 5px solid #f1c40f;
+    margin: 15px 0;
+    font-weight: bold;
+    border-radius: var(--border-radius);
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,41 @@
+-- Crear base de datos
+CREATE DATABASE IF NOT EXISTS hospital
+  CHARACTER SET utf8
+  COLLATE utf8_general_ci;
+
+USE hospital;
+
+-- =========================
+-- Tabla de usuarios
+-- =========================
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL, -- Guardada en texto plano según tu sistema actual
+    rol ENUM('admin','paciente') NOT NULL DEFAULT 'paciente',
+    nombre VARCHAR(150) NOT NULL
+);
+
+-- Usuario administrador de ejemplo
+INSERT INTO usuarios (username, password, rol, nombre) VALUES
+('admin', '1234', 'admin', 'Administrador General');
+
+-- Usuario paciente de ejemplo
+INSERT INTO usuarios (username, password, rol, nombre) VALUES
+('carlos', '2412134', 'paciente', 'Carlos Pérez');
+
+-- =========================
+-- Tabla de citas
+-- =========================
+CREATE TABLE citas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    documento VARCHAR(50) NOT NULL,
+    fecha DATE NOT NULL,
+    especialidad VARCHAR(100) NOT NULL,
+    hora TIME NOT NULL
+);
+
+-- Ejemplo de cita
+INSERT INTO citas (nombre, documento, fecha, especialidad, hora) VALUES
+('carlos', '2412134', '2025-06-11', 'Neurología', '23:40');
